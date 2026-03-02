@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lml.multilingualshop.mapper.SpecificationOptionMapper">
+    <insert id="insertBatchOption" >
+        insert into t_specification_option(optionName,optionNameEn,specId) values
+        <foreach collection="options" item="option" separator=",">
+            (#{option.optionName}, #{option.optionNameEn}, #{option.specId})
+        </foreach>
+    </insert>
+
+    <delete id="deleteBatchOptionById">
+        delete from t_specification_option where id in
+        (<foreach item="id" collection="ids" separator=",">
+        #{id}
+        </foreach>)
+    </delete>
+</mapper>

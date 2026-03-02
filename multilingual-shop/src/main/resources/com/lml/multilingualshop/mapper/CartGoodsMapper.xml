@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lml.multilingualshop.mapper.CartGoodsMapper">
+    <select id="selectExistItem" resultType="com.lml.multilingualshop.pojo.entiy.CartGoods">
+        SELECT * FROM t_cart_goods
+        WHERE userId = #{userId}
+          AND goodId = #{goodId}
+          AND specInfo = #{specInfo}
+          AND orderId IS NULL
+            LIMIT 1
+    </select>
+
+    <update id="updateCartItemNum">
+        UPDATE t_cart_goods
+        SET num = #{num}
+        WHERE id = #{id}
+          AND userId = #{userId}
+          AND orderId IS NULL
+    </update>
+
+    <insert id="insertCartItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_cart_goods
+            (userId, goodId, goodsName, goodsNameEn, price, headerPic, num, specInfo, specInfoEn)
+        VALUES
+            (#{userId}, #{goodId}, #{goodsName}, #{goodsNameEn}, #{price}, #{headerPic}, #{num}, #{specInfo},#{specInfoEn})
+    </insert>
+
+    <select id="selectCartListByUserId" resultType="com.lml.multilingualshop.pojo.entiy.CartGoods">
+        SELECT * FROM t_cart_goods
+        WHERE userId = #{userId}
+          AND orderId IS NULL
+        ORDER BY id DESC
+    </select>
+
+    <delete id="deleteCartItem">
+        DELETE FROM t_cart_goods
+        WHERE id = #{id}
+          AND userId = #{userId}
+          AND orderId IS NULL
+    </delete>
+
+    <select id="selectCartItemsByIds" resultType="com.lml.multilingualshop.pojo.entiy.CartGoods">
+        SELECT * FROM t_cart_goods
+        WHERE userId = #{userId}
+        AND orderId IS NULL
+        AND id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <update id="updateOrderIdByCartIds">
+        UPDATE t_cart_goods
+        SET orderId = #{orderId}
+        WHERE userId = #{userId}
+        AND orderId IS NULL
+        AND id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="selectByOrderId" resultType="com.lml.multilingualshop.pojo.entiy.CartGoods">
+        SELECT * FROM t_cart_goods WHERE orderId = #{orderId}
+    </select>
+</mapper>

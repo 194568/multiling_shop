@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lml.multilingualshop.mapper.SpecificationMapper">
+
+    <resultMap id="SpecWithOptionMap" type="com.lml.multilingualshop.vo.SpecificationVO">
+        <id property="id" column="specId"/>
+        <result property="specName" column="specName"/>
+        <result property="productTypeId" column="productTypeId"/>
+        <result property="productTypeName" column="productTypeName"/>
+        <result property="specNameEn" column="specNameEn"/>
+        <result property="productTypeNameEn" column="productTypeNameEn"/>
+
+        <collection property="options" ofType="com.lml.multilingualshop.pojo.entiy.SpecificationOption">
+            <id property="id" column="optionId"/>
+            <result property="optionName" column="optionName"/>
+            <result property="specId" column="specId"/>
+            <result property="optionNameEn" column="optionNameEn"/>
+        </collection>
+    </resultMap>
+
+    <select id="selectAll" resultMap="SpecWithOptionMap">
+        select
+            s.id as specId,
+            s.specName,
+            s.specNameEN,
+            s.productTypeId,
+            p.name as productTypeName,
+            o.id as optionId,
+            o.optionName,
+            o.specId,
+            o.optionNameEn as optionNameEn,
+            p.nameEn as productTypeNameEn
+        from
+            t_specification s
+            left join t_specification_option o on s.id = o.specId
+            left join t_product_type p on s.productTypeId = p.id
+        <where>
+            <if test="productTypeId != null">
+                s.productTypeId = #{productTypeId}
+            </if>
+        </where>
+    </select>
+
+
+    <insert id="insertSpecification" useGeneratedKeys="true" keyProperty="id">
+        insert into t_specification(specName,specNameEN, productTypeId) values(#{specName},#{specNameEn},#{productTypeId})
+    </insert>
+</mapper>

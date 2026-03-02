@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lml.multilingualshop.mapper.RolePermissionMapper">
+
+    <insert id="insertBatchRolePermissionByRid" >
+        insert into t_role_permission(rid,pid) values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.rid},#{item.pid})
+        </foreach>
+    </insert>
+
+    <delete id="deleteRolePermissionByRid">
+        delete from t_role_permission where rid=#{rid}
+    </delete>
+
+    <delete id="deleteRolePermissionByPid">
+        delete from t_role_permission where pid= #{pid}
+    </delete>
+</mapper>

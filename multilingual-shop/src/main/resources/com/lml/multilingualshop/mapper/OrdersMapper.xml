@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lml.multilingualshop.mapper.OrdersMapper">
+    <insert id="insertOrder">
+        INSERT INTO t_orders (
+            id, payment, paymentType, postFee, status,
+            createTime, userId, buyerMessage,
+            receiverAreaName, receiverMobile, receiver
+        ) VALUES (
+             #{id}, #{payment}, #{paymentType}, #{postFee}, #{status},
+             #{createTime}, #{userId}, #{buyerMessage},
+             #{receiverAreaName}, #{receiverMobile}, #{receiver}
+                 )
+    </insert>
+
+    <select id="selectByUserId" resultType="com.lml.multilingualshop.pojo.entiy.Orders">
+        SELECT * FROM t_orders WHERE userId = #{userId} ORDER BY createTime DESC
+    </select>
+
+    <update id="updateStatus">
+        UPDATE t_orders SET status = #{status} WHERE id = #{id}
+    </update>
+</mapper>

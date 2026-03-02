@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lml.multilingualshop.mapper.GoodsMapper">
+    <sql id="Goods_Base_Query">
+        SELECT
+            g.id,
+            g.goodsName,
+            g.caption,
+            g.price,
+            g.brandId,
+            b.name AS brandName,
+            g.productType1Id,
+            g.productType2Id,
+            g.productType3Id,
+            pt.name AS productTypeName,
+            g.headerPic,
+            g.isMarketable,
+            g.goodsNameEn,
+            g.captionEn,
+            g.introduction,
+            g.introductionEn
+        FROM
+            t_goods g
+                LEFT JOIN t_product_type pt ON g.productType3Id = pt.id
+                LEFT JOIN t_brand b ON g.brandId = b.id
+    </sql>
+    <select id="selectGoodsList" resultType="com.lml.multilingualshop.vo.GoodsVO">
+        <include refid="Goods_Base_Query" />
+
+        <where>
+            <if test="goodsName != null and goodsName != ''">
+                AND goodsName LIKE CONCAT('%', #{goodsName}, '%')
+            </if>
+
+            <if test="goodsNameEn != null and goodsNameEn != ''">
+                AND goodsName LIKE CONCAT('%', #{goodsName}, '%')
+            </if>
+
+            <if test="isMarketable != null">
+                AND isMarketable = #{isMarketable}
+            </if>
+
+            <if test="productType3Id != null">
+                AND g.productType3Id = #{productType3Id}
+            </if>
+
+            <if test="brandId != null">
+                AND g.brandId = #{brandId}
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <select id="selectGoodsById" resultType="com.lml.multilingualshop.vo.GoodsVO">
+        <include refid="Goods_Base_Query" />
+        WHERE g.id = #{id}
+    </select>
+
+    <update id="updateGoods" parameterType="com.lml.multilingualshop.dto.GoodsDTO">
+        UPDATE t_goods
+        <set>
+            <if test="goodsName != null and goodsName != ''"> goodsName = #{goodsName}, </if>
+            <if test="caption != null"> caption = #{caption}, </if>
+            <if test="price != null"> price = #{price}, </if>
+            <if test="brandId != null"> brandId = #{brandId}, </if>
+            <if test="productType1Id != null"> productType1Id = #{productType1Id}, </if>
+            <if test="productType2Id != null"> productType2Id = #{productType2Id}, </if>
+            <if test="productType3Id != null"> productType3Id = #{productType3Id}, </if>
+            <if test="headerPic != null and headerPic != ''"> headerPic = #{headerPic}, </if>
+            <if test="introduction != null"> introduction = #{introduction}, </if>
+            <if test="isMarketable != null"> isMarketable = #{isMarketable}, </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <insert id="batchInsertImages">
+        INSERT INTO t_goods_image (imageTitle, imageUrl, goodsId)
+        VALUES
+        <foreach collection="images" item="img" separator=",">
+            (#{img.imageTitle}, #{img.imageUrl}, #{goodsId})
+        </foreach>
+    </insert>
+
+    <insert id="batchInsertOptions">
+        INSERT INTO t_goods_specification_option (gid, optionId)
+        VALUES
+        <foreach collection="optionIds" item="optId" separator=",">
+            (#{goodsId}, #{optId})
+        </foreach>
+    </insert>
+    
+    <insert id="insertGoods" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_goods (goodsName,goodsNameEn, caption, price, brandId, productType1Id, productType2Id, productType3Id, headerPic, introduction, isMarketable)
+        VALUES (#{goodsName},#{goodsNameEn}, #{caption}, #{price}, #{brandId}, #{productType1Id}, #{productType2Id}, #{productType3Id}, #{headerPic}, #{introduction}, #{isMarketable})
+    </insert>
+</mapper>

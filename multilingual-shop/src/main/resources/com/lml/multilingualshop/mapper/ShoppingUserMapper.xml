@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lml.multilingualshop.mapper.ShoppingUserMapper">
+    <update id="updateUserInfo">
+        UPDATE t_shopping_user
+        <set>
+            <if test="nickName != null">nickName = #{nickName},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="headPic != null">headPic = #{headPic},</if>
+            <if test="sex != null">sex = #{sex},</if>
+        </set>
+             WHERE id = #{id}
+    </update>
+
+    <insert id="insertUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_shopping_user (
+            username, password, phone, status, headPic
+        ) VALUES (
+             #{username}, #{password}, #{phone}, 'Y', #{headPic}
+            )
+    </insert>
+</mapper>

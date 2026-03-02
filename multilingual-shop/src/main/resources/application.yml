@@ -1,0 +1,61 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.1.128:3306/shopping
+    username: root
+    password: 123456
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 5
+      min-idle: 5
+      maxActive: 20
+      maxWait: 60000
+  data:
+    redis:
+      host: 192.168.1.128
+      port: 6379
+      password: 123456
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB # 单个文件最大 10MB
+      max-request-size: 50MB # 整个请求最大 50MB
+
+file:
+  upload-path: D:/Core/javaProgram/shop-images
+# Sa-Token配置
+sa-token:
+  token-name: Authorization    # Token名称
+  timeout: 7200               # Token有效期，单位秒（2小时）
+  activity-timeout: -1        # Token临时有效期（-1表示不限制，单位秒）
+  is-concurrent: true         # 是否允许并发登录
+  is-share: true              # 在多人登录同一账号时，是否共享会话
+  token-style: uuid           # Token生成风格
+  is-log: true                # 是否打印操作日志
+
+# PageHelper 分页插件配置
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true # 开启分页合理化（比如请求第 100 页，但只有 10 页数据，会自动返回第 10 页的数据）
+  support-methods-arguments: true # 支持通过 Mapper 接口参数来传递分页参数
+
+# 支付宝沙箱配置
+alipay:
+  app-id: 9021000161688520
+  private-key: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCrYzEuWdzHyyBNBcsSZqzcvDWNg2wf91tkQEkJwMVsbxH5JhWASflwhTG7xZaS2dSx59D0LCyKNGS3+LGrOIWxxiF+YIYmLnxzYgj9+2bW9IPzC5Ex+GWn/3AmbVbA96dHpyXNz/bCXKnxBauyvxs1j9CrGfZRPYHww7J22mYs+Sr+mlX8w64WggLNwSnO6erB/oz6KMTuk1XopI0P5QNt5QcfaoJUxYd4glLEsjS/Y6tcuCHD1ExHeQEXK73iBH2TzJSFKjQcMxbIz5DiTjtBWVGYgfiDfMYyvyyageZM7nQ8dEMICUxrF2RbO4JlF29qj/c5YZnxHdnX149C1pNrAgMBAAECggEAHU9xccPchi6u7302JYd5uKZXYkQ/kZf0AUkdNJXLLagxIrLoqm/8QMoGn15DSgoG3gYPLjL/ywL61puphua7tpNz1vEbAByjG/iAIS+Ffu2CQ2aPBkS83eZJf8jjNU0lRpPHW1NdmA/Q4G9f1cnpFVfrD9f40Bv8xPgy5TCkmLwb2b+5IkfJOq/9EMwRo0FG8Cp0gFgzR0GfpUi+sgmAA4Iorb0Pndam2VHBt//2+0nBN5tgF6VPTOYcU2ePD+OIUqWPTqbgxgg/pTLBfHg46lDfUVgrrHVwSdHWBZxnniAGc4fL44SblN240gPpE8Bng7sRDbq80SNoVkGnQeVeQQKBgQDvuxkU6blWFB7NopKfgfm/m2h4hXcTdAHuNKeLArV5DDyttJdE+uhzXEKF1ZG1LJxZhHvs9qz2Mlc1GsLFYXe/NNUp+QojcML5C8uPTnrjXF0PGIvgEOotgI7cmFFg4s70d1UJjK55V9OmRVEOnJbNMnSGAmOc3SivKpDipOvsDQKBgQC3BL9/hWgAnAhl8FFiqg/ps56Pu3wSVhfqvjZLFB/2Qi3TqerfLjtCKHpi6ZtQWwe4I/Y6lGKQUmeSButhlSN8/xVWt3kQ7EhVtgRm02AaQfPRKKEyGzQze4FDmISjgbPziZfWXko3io4qRAmgvd7Yk8bpy9PnPrXo23Xf4ckHVwKBgFJZ8k7Fzz3roX1AWJ/ktVeF2kh0iKgtFLCwc9GD97UCaCG/xKsUih9+1PdGm0wia/8wTKXlQxs7xctfSwMk7U7IpmVJwJrWFJQa4i1zZzGNPAaAhyRMizVgUTMkO+hNYYyHJbYnFpRmgDVA4IxlbERHDdIvJerv6hbqR2UkBEtNAoGAEVKOuYgr9trN5LAhU+BazzjkCiCptqaVbu9//g0ylUFgSwdrJqKekz13kAMiYzGqgmBM/vBqf9R83xJulvbhvAP8xg9pkxN6KTqoIf9hujqB1EsvLqnqf/DxpC88ZqlxGdztFSophiZEHHYCH0e5XvBlxF05ekqyNw8GkiExwNMCgYEAusyv3SC5UyEZ60P2L1xUI1X7h9cP/hOFyFCGSFJGVTmCM1R9uYsoN2Cpg8eNDjwKv0uwSv96wvWyXHkCYQ7VXKONgplSuv1BQSKFFHEgXhV47tyCd5iPfB9sM5w70FPvWM0IebEQMpZtGOLySJJ+Doft5+tJO36tN+5REfFZXdk=
+  alipay-public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp9bD18oU5hhL17bVKZ9aFJy6VGuahovpVj0eTe4Zg0mXvbTGvDjB+KnfMV141l1n7zA4ZzD9rBvnBr3KE7zGy/oWybl4NUqj7MSJEKf/2LGbIkTlCMNYv50vSTuTxuRg13j+yPRNl4T7UmYdXyzFv1Pu0XzU6+TwhPfQZLfE0yEwf9y6bfm7ahkGdZLqaqwUx092hfSbfeINyiN46IhAh5XVU1pyimifT1d7txH20/LiLvWm/gunWLA+FCmQSW+PLJjCDfiEGWEZZGqnvxv+dfRBY1fJsZbLSPYmaI+KibcqDSz7159wSq5GCtFsaDJZ3dRo9dTsU4vphVo3q76TTwIDAQAB
+  gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  sign-type: RSA2
+  charset: UTF-8
+  format: JSON
+  # 同步跳转地址：付完款后，页面跳回你前端的哪个页面 (比如跳回订单列表)
+  return-url: http://localhost:5174/order/list
+  # 异步通知地址：支付宝后台偷偷调你后端的接口 (极其重要！必须是公网能访问的地址，本地测试下文有说明)
+  notify-url:  http://132a64f6.r12.vip.cpolar.cn/pay/notify
