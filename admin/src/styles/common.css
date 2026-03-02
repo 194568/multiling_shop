@@ -1,0 +1,25 @@
+/* 全局通用样式 */
+
+/* 页面主容器 */
+.app-container {
+  padding: 20px;
+  background-color: #f0f2f5;
+  min-height: 100%;
+}
+
+/* 列表页头部操作区（标题+按钮） */
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background-color: #fff;
+  padding: 15px 20px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,21,41,.08);
+}
+
+/* 强制覆盖 Element Plus 表格的一些默认样式（如果需要） */
+.el-table {
+  margin-top: 10px;
+}
